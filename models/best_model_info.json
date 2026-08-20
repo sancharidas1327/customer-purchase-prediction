@@ -1,0 +1,45 @@
+{
+    "best_model": "Logistic Regression",
+    "metrics_summary": {
+        "Logistic Regression": {
+            "Accuracy": 0.955,
+            "Precision": 0.9635416666666666,
+            "Recall": 0.9893048128342246,
+            "F1_Score": 0.9762532981530343,
+            "ROC_AUC": 0.9526943644590704
+        },
+        "Decision Tree": {
+            "Accuracy": 0.92,
+            "Precision": 0.9621621621621622,
+            "Recall": 0.9518716577540107,
+            "F1_Score": 0.956989247311828,
+            "ROC_AUC": 0.8309337721102428
+        },
+        "Random Forest": {
+            "Accuracy": 0.935,
+            "Precision": 0.935,
+            "Recall": 1.0,
+            "F1_Score": 0.9664082687338501,
+            "ROC_AUC": 0.9078568490333196
+        },
+        "K-Nearest Neighbors (KNN)": {
+            "Accuracy": 0.94,
+            "Precision": 0.9441624365482234,
+            "Recall": 0.9946524064171123,
+            "F1_Score": 0.96875,
+            "ROC_AUC": 0.8521184697655285
+        }
+    },
+    "feature_names": [
+        "Age",
+        "Annual_Income_k$",
+        "Spending_Score_1to100",
+        "Previous_Purchases",
+        "Time_Spent_Minutes",
+        "Site_Visits",
+        "Gender_Encoded"
+    ],
+    "total_samples": 1000,
+    "train_samples": 800,
+    "test_samples": 200
+}

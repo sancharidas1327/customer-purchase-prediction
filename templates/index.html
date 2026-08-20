@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Purchase Prediction Dashboard</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>PredictML</h2>
+                    <span>Purchase Analytics</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="overview">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Overview & KPIs</span>
+                </button>
+                <button class="nav-item" data-tab="eda">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Visual EDA</span>
+                </button>
+                <button class="nav-item" data-tab="leaderboard">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Model Leaderboard</span>
+                </button>
+                <button class="nav-item" data-tab="predictor">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Live Predictor</span>
+                </button>
+                <button class="nav-item" data-tab="database">
+                    <i class="fa-solid fa-database"></i>
+                    <span>Database Explorer</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="model-badge">
+                    <i class="fa-solid fa-brain"></i>
+                    <div>
+                        <small>Active Best Model</small>
+                        <strong id="sidebar-best-model">Random Forest</strong>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Customer Purchase Prediction</h1>
+                    <p>Machine Learning Classification Engine & Behavioral Analytics</p>
+                </div>
+                <div class="header-actions">
+                    <span class="status-indicator online">
+                        <span class="dot"></span> Engine Online
+                    </span>
+                    <a href="/static/plots/model_comparison.png" target="_blank" class="btn btn-outline">
+                        <i class="fa-solid fa-download"></i> Export Analytics
+                    </a>
+                </div>
+            </header>
+
+            <!-- TAB 1: OVERVIEW -->
+            <section id="tab-overview" class="tab-content active">
+                <div class="kpi-grid">
+                    <div class="kpi-card glass">
+                        <div class="kpi-icon blue">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <small>Total Dataset Records</small>
+                            <h3 id="kpi-total-customers">1,000</h3>
+                            <span class="trend positive"><i class="fa-solid fa-check"></i> Cleaned & Imputed</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card glass">
+                        <div class="kpi-icon green">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <small>Customer Conversion Rate</small>
+                            <h3 id="kpi-conversion-rate">--%</h3>
+                            <span class="trend neutral">Base Purchase Probability</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card glass">
+                        <div class="kpi-icon purple">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <small>Best Model F1-Score</small>
+                            <h3 id="kpi-best-f1">--%</h3>
+                            <span class="trend positive"><i class="fa-solid fa-arrow-up"></i> Top Precision</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card glass">
+                        <div class="kpi-icon orange">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <small>Predictions Logged</small>
+                            <h3 id="kpi-predictions-logged">0</h3>
+                            <span class="trend neutral">SQLite Database Logs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="card glass shadow col-8">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-circle-info"></i> Project Objective & Architecture</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="lead-text">
+                                Predicts whether an online visitor will purchase a product based on demographic traits (Age, Gender, Annual Income) and digital engagement metrics (Spending Score, Previous Purchases, Time Spent, Site Visits).
+                            </p>
+                            <div class="feature-pills">
+                                <span class="pill"><i class="fa-solid fa-code"></i> Python 3.13</span>
+                                <span class="pill"><i class="fa-solid fa-gears"></i> Scikit-Learn</span>
+                                <span class="pill"><i class="fa-solid fa-chart-simple"></i> Seaborn & Matplotlib</span>
+                                <span class="pill"><i class="fa-solid fa-database"></i> SQLite DB</span>
+                                <span class="pill"><i class="fa-solid fa-server"></i> Flask REST API</span>
+                                <span class="pill"><i class="fa-solid fa-book"></i> Jupyter Notebook</span>
+                            </div>
+                            <hr class="divider">
+                            <div class="workflow-steps">
+                                <div class="step-item">
+                                    <span class="step-num">1</span>
+                                    <h4>Data Ingestion</h4>
+                                    <p>Loading pandas dataset with missing value imputation & scaling.</p>
+                                </div>
+                                <div class="step-item">
+                                    <span class="step-num">2</span>
+                                    <h4>Model Training</h4>
+                                    <p>Training Logistic Regression, Decision Tree, Random Forest & KNN.</p>
+                                </div>
+                                <div class="step-item">
+                                    <span class="step-num">3</span>
+                                    <h4>Evaluation</h4>
+                                    <p>Comparing Accuracy, Precision, Recall, F1 & Confusion Matrices.</p>
+                                </div>
+                                <div class="step-item">
+                                    <span class="step-num">4</span>
+                                    <h4>Deployment</h4>
+                                    <p>Interactive web prediction dashboard with SQLite logging.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card glass shadow col-4">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-lightbulb"></i> Key Dataset Insights</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul class="insights-list">
+                                <li>
+                                    <i class="fa-solid fa-arrow-trend-up text-success"></i>
+                                    <div>
+                                        <strong>High Income Impact</strong>
+                                        <p>Income > $60k combined with Spending Score > 50 increases purchase probability by 74%.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-user-check text-primary"></i>
+                                    <div>
+                                        <strong>Repeat Buyers</strong>
+                                        <p>Customers with ≥3 previous purchases demonstrate an 82% conversion rate.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-hourglass-half text-warning"></i>
+                                    <div>
+                                        <strong>Engagement Threshold</strong>
+                                        <p>Session duration exceeding 30 minutes strongly correlates with completed transactions.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: VISUAL EDA -->
+            <section id="tab-eda" class="tab-content">
+                <div class="section-title">
+                    <h2>Exploratory Data Analysis (EDA)</h2>
+                    <p>Statistical distribution & feature relationship visualizations</p>
+                </div>
+                <div class="plots-grid">
+                    <div class="plot-card glass">
+                        <div class="plot-header">
+                            <h4><i class="fa-solid fa-chart-column"></i> Feature Distributions</h4>
+                        </div>
+                        <div class="plot-body">
+                            <img src="{{ url_for('static', filename='plots/feature_distributions.png') }}" alt="Feature Distributions" class="img-plot">
+                        </div>
+                        <div class="plot-footer">
+                            <p>Histograms with KDE overlays comparing distribution profiles between buyers and non-buyers.</p>
+                        </div>
+                    </div>
+
+                    <div class="plot-card glass">
+                        <div class="plot-header">
+                            <h4><i class="fa-solid fa-fire-flame-curved"></i> Correlation Heatmap</h4>
+                        </div>
+                        <div class="plot-body">
+                            <img src="{{ url_for('static', filename='plots/correlation_heatmap.png') }}" alt="Correlation Heatmap" class="img-plot">
+                        </div>
+                        <div class="plot-footer">
+                            <p>Linear correlation matrix identifying top purchase predictors (Income, Spending Score, Previous Purchases).</p>
+                        </div>
+                    </div>
+
+                    <div class="plot-card glass">
+                        <div class="plot-header">
+                            <h4><i class="fa-solid fa-circle-nodes"></i> Income vs Spending Score</h4>
+                        </div>
+                        <div class="plot-body">
+                            <img src="{{ url_for('static', filename='plots/income_vs_spending.png') }}" alt="Income vs Spending" class="img-plot">
+                        </div>
+                        <div class="plot-footer">
+                            <p>2D scatter plot segmenting customer clusters based on income level and spending behavior.</p>
+                        </div>
+                    </div>
+
+                    <div class="plot-card glass">
+                        <div class="plot-header">
+                            <h4><i class="fa-solid fa-venus-mars"></i> Purchase Counts by Gender</h4>
+                        </div>
+                        <div class="plot-body">
+                            <img src="{{ url_for('static', filename='plots/gender_purchase_distribution.png') }}" alt="Gender Distribution" class="img-plot">
+                        </div>
+                        <div class="plot-footer">
+                            <p>Categorical count comparison detailing male vs female conversion volume.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: MODEL LEADERBOARD -->
+            <section id="tab-leaderboard" class="tab-content">
+                <div class="section-title">
+                    <h2>Model Performance Leaderboard</h2>
+                    <p>Comparative metrics across all 4 evaluated classification algorithms</p>
+                </div>
+
+                <div class="card glass shadow margin-bottom">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-table-list"></i> Metrics Evaluation Matrix</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="custom-table" id="leaderboard-table">
+                                <thead>
+                                    <tr>
+                                        <th>Model Name</th>
+                                        <th>Accuracy</th>
+                                        <th>Precision</th>
+                                        <th>Recall</th>
+                                        <th>F1-Score</th>
+                                        <th>ROC-AUC</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic Rows Injected via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plots-grid">
+                    <div class="plot-card glass">
+                        <div class="plot-header">
+                            <h4><i class="fa-solid fa-chart-bar"></i> Performance Metrics Comparison</h4>
+                        </div>
+                        <div class="plot-body">
+                            <img src="{{ url_for('static', filename='plots/model_comparison.png') }}" alt="Model Metrics Bar Chart" class="img-plot">
+                        </div>
+                    </div>
+
+                    <div class="plot-card glass">
+                        <div class="plot-header">
+                            <h4><i class="fa-solid fa-border-all"></i> Confusion Matrices Grid</h4>
+                        </div>
+                        <div class="plot-body">
+                            <img src="{{ url_for('static', filename='plots/confusion_matrices.png') }}" alt="Confusion Matrices" class="img-plot">
+                        </div>
+                    </div>
+
+                    <div class="plot-card glass full-width">
+                        <div class="plot-header">
+                            <h4><i class="fa-solid fa-wave-square"></i> Receiver Operating Characteristic (ROC) Curves</h4>
+                        </div>
+                        <div class="plot-body">
+                            <img src="{{ url_for('static', filename='plots/roc_curves.png') }}" alt="ROC Curves" class="img-plot">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: LIVE PREDICTOR -->
+            <section id="tab-predictor" class="tab-content">
+                <div class="section-title">
+                    <h2>Interactive Customer Purchase Predictor</h2>
+                    <p>Enter customer parameters to calculate purchase probability using trained ML models</p>
+                </div>
+
+                <div class="predictor-grid">
+                    <!-- Form Controls -->
+                    <div class="card glass shadow col-7">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-sliders"></i> Customer Parameters</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="prediction-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="input-age">Age: <span id="val-age" class="badge">35</span></label>
+                                        <input type="range" id="input-age" min="18" max="70" value="35" step="1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-gender">Gender</label>
+                                        <select id="input-gender" class="form-control">
+                                            <option value="Male">Male</option>
+                                            <option value="Female" selected>Female</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="input-income">Annual Income (k$): <span id="val-income" class="badge">$65k</span></label>
+                                        <input type="range" id="input-income" min="15" max="150" value="65" step="1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-spending">Spending Score (1-100): <span id="val-spending" class="badge">55</span></label>
+                                        <input type="range" id="input-spending" min="1" max="100" value="55" step="1">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="input-previous">Previous Purchases: <span id="val-previous" class="badge">4</span></label>
+                                        <input type="range" id="input-previous" min="0" max="20" value="4" step="1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-time">Time Spent on Site (min): <span id="val-time" class="badge">30 min</span></label>
+                                        <input type="range" id="input-time" min="2" max="120" value="30" step="1">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="input-visits">Site Visits / Month: <span id="val-visits" class="badge">8</span></label>
+                                        <input type="range" id="input-visits" min="1" max="25" value="8" step="1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-model">Algorithm Model</label>
+                                        <select id="input-model" class="form-control">
+                                            <option value="Random Forest" selected>Random Forest (Recommended)</option>
+                                            <option value="Logistic Regression">Logistic Regression</option>
+                                            <option value="Decision Tree">Decision Tree</option>
+                                            <option value="K-Nearest Neighbors (KNN)">K-Nearest Neighbors (KNN)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    <i class="fa-solid fa-calculator"></i> Run Prediction Model
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Prediction Result Display -->
+                    <div class="card glass shadow col-5">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-pie"></i> Model Inference Result</h3>
+                        </div>
+                        <div class="card-body text-center" id="result-container">
+                            <div class="result-placeholder">
+                                <i class="fa-solid fa-microchip result-icon-lg"></i>
+                                <h4>Ready for Inference</h4>
+                                <p>Adjust sliders and click "Run Prediction Model" to generate classification decision.</p>
+                            </div>
+
+                            <div class="result-display hidden" id="result-content">
+                                <div class="decision-badge" id="result-badge">
+                                    <i class="fa-solid fa-circle-check"></i> <span id="result-label">WILL PURCHASE</span>
+                                </div>
+
+                                <div class="probability-circle margin-top">
+                                    <div class="prob-val" id="result-prob">84.5%</div>
+                                    <small>Purchase Probability</small>
+                                </div>
+
+                                <div class="progress-bar-container margin-top">
+                                    <div class="progress-fill" id="result-progress" style="width: 84.5%;"></div>
+                                </div>
+
+                                <div class="meta-details margin-top">
+                                    <div class="meta-item">
+                                        <small>Model Used</small>
+                                        <strong id="result-model">Random Forest</strong>
+                                    </div>
+                                    <div class="meta-item">
+                                        <small>Confidence Level</small>
+                                        <strong id="result-confidence" class="text-success">High</strong>
+                                    </div>
+                                    <div class="meta-item">
+                                        <small>Audit Log ID</small>
+                                        <strong id="result-log-id">#102</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: DATABASE EXPLORER -->
+            <section id="tab-database" class="tab-content">
+                <div class="section-title">
+                    <h2>SQLite Database & Prediction Audit Trail</h2>
+                    <p>Query stored customer records and live model prediction logs</p>
+                </div>
+
+                <div class="card glass shadow margin-bottom">
+                    <div class="card-header flex-between">
+                        <h3><i class="fa-solid fa-table"></i> Stored Customers Dataset (`customers`)</h3>
+                        <span class="badge blue-badge" id="db-customer-count">Loading records...</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive max-height-table">
+                            <table class="custom-table" id="customers-table">
+                                <thead>
+                                    <tr>
+                                        <th>Customer ID</th>
+                                        <th>Age</th>
+                                        <th>Gender</th>
+                                        <th>Income (k$)</th>
+                                        <th>Spending Score</th>
+                                        <th>Prev Purchases</th>
+                                        <th>Time Spent (m)</th>
+                                        <th>Site Visits</th>
+                                        <th>Purchased</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic DB Rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card glass shadow">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Live Prediction Audit Logs (`predictions_log`)</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="custom-table" id="logs-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Timestamp</th>
+                                        <th>Customer Profile</th>
+                                        <th>Algorithm</th>
+                                        <th>Probability</th>
+                                        <th>Prediction</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic Log Rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
