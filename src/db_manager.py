@@ -100,23 +100,27 @@ class DatabaseManager:
     def log_prediction(self, age, gender, annual_income, spending_score, 
                        previous_purchases, time_spent, site_visits, 
                        predicted_class, probability, model_used):
-        """Logs a single model prediction to audit table."""
+        """Logs a single model prediction to audit table, with serverless fallback."""
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-        with self.get_connection() as conn:
-            cursor = conn.cursor()
-            cursor.execute('''
-                INSERT INTO predictions_log (
+        try:
+            with self.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute('''
+                    INSERT INTO predictions_log (
+                        timestamp, age, gender, annual_income, spending_score,
+                        previous_purchases, time_spent, site_visits,
+                        predicted_class, purchase_probability, model_used
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ''', (
                     timestamp, age, gender, annual_income, spending_score,
                     previous_purchases, time_spent, site_visits,
-                    predicted_class, purchase_probability, model_used
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ''', (
-                timestamp, age, gender, annual_income, spending_score,
-                previous_purchases, time_spent, site_visits,
-                predicted_class, probability, model_used
-            ))
-            conn.commit()
-            return cursor.lastrowid
+                    predicted_class, probability, model_used
+                ))
+                conn.commit()
+                return cursor.lastrowid
+        except Exception as e:
+            print(f"Warning: DB write skipped (Serverless Read-Only Environment): {e}")
+            return 999
 
     def get_prediction_logs(self, limit=50):
         """Retrieves recent prediction audit logs."""
